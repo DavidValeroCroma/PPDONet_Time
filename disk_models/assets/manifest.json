@@ -1,0 +1,74 @@
+{
+  "dataset": "viscous_fraction",
+  "branch_order": [
+    "alpha",
+    "h0",
+    "planet_mass"
+  ],
+  "parameter_ranges": {
+    "alpha": [
+      0.0004131150199100375,
+      0.09997644275426865
+    ],
+    "h0": [
+      0.05004461109638214,
+      0.09997404366731644
+    ],
+    "planet_mass": [
+      5.269616303849034e-05,
+      0.0019997176714241505
+    ]
+  },
+  "time_fraction_range": [
+    7.747371273580939e-05,
+    0.3167344629764557
+  ],
+  "models": {
+    "log10_sigma": {
+      "source_run": "sigma_time_stan_optuna",
+      "checkpoint": "sigma_best_model.pt",
+      "sha256": "9d6cfb11bdfc00cda7c3aaa87745cc3e095de5f42426a67f311d29b1fdf233ee",
+      "training_target": "log10_sigma",
+      "architecture": {
+        "act": "stan",
+        "stan_beta": 0.5946177828373842,
+        "stan_positive_beta": false,
+        "latent_dim": 64,
+        "branch_hidden_dim": 256,
+        "trunk_hidden_dim": 256,
+        "z_hidden_dim": 256
+      }
+    },
+    "vr": {
+      "source_run": "vr_time_stan_optuna_vr0_1000",
+      "checkpoint": "vr_vr0_best_model.pt",
+      "sha256": "34225f95df253fa3948a3e5801d9ef203c42c4dad390673cbfd8057489318b91",
+      "training_target": "v_r_minus_analytic_initial_vr",
+      "architecture": {
+        "act": "stan",
+        "stan_beta": 0.8172117623457418,
+        "stan_positive_beta": false,
+        "latent_dim": 64,
+        "branch_hidden_dim": 1024,
+        "trunk_hidden_dim": 512,
+        "z_hidden_dim": 1024
+      }
+    },
+    "va": {
+      "source_run": "vtheta_time_stan_optuna_va0_1000",
+      "checkpoint": "va_va0_best_model.pt",
+      "sha256": "83c8a3231983d729e28694ab830d4d24e79f3018e371bc1143d9dc824f869644",
+      "training_target": "v_theta_fargo_minus_analytic_initial_v_theta",
+      "architecture": {
+        "act": "stan",
+        "stan_beta": 0.2886526023121774,
+        "stan_positive_beta": false,
+        "latent_dim": 64,
+        "branch_hidden_dim": 512,
+        "trunk_hidden_dim": 1024,
+        "z_hidden_dim": 512
+      }
+    }
+  },
+  "checkpoint_license": "MIT"
+}

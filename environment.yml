@@ -1,0 +1,13 @@
+name: ppdonet-disk-models
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy=2.4
+  - pytorch=2.6
+  - astropy=8
+  - matplotlib=3.10
+  - ipykernel
+  - jupyterlab=4
+  - setuptools>=77
+  - pip
